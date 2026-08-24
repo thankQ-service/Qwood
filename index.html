@@ -133,9 +133,7 @@
                     * 목표 미달성 시 선택하신 옵션으로 처리됩니다.<br>
                     * 최소 신청 수량은 합산 100개부터 가능합니다.
                 </p>
-            </div>
-        </div>
-
+        <!-- Funding Status -->
         <div class="px-5 py-10 border-b border-gray-100 bg-white text-center">
             
             <div class="mb-6">
@@ -146,20 +144,22 @@
                 </div>
             </div>
             
-            <div class="mb-5">
+            <div class="mb-1">
                 <span class="text-5xl font-extrabold text-gray-900 tracking-tighter" id="ui-progress-percent">0%</span>
                 <span class="text-xl text-gray-500 font-bold ml-1">달성</span>
             </div>
             
-            <div class="w-full bg-gray-100 rounded-full h-4 mb-4 overflow-hidden shadow-inner">
+            <!-- 갯수를 % 바로 밑으로 끌어올려 강조 -->
+            <div class="mb-5 text-gray-600 font-medium">
+                현재 <span class="text-brand font-extrabold text-2xl" id="ui-total-qty">0</span><span class="text-gray-500 ml-1">개 참여중</span>
+            </div>
+            
+            <div class="w-full bg-gray-100 rounded-full h-4 mb-2 overflow-hidden shadow-inner">
                 <div id="ui-progress-bar" class="bg-brand h-4 rounded-full transition-all duration-700" style="width: 0%"></div>
             </div>
             
-            <div class="flex justify-between text-sm px-1 items-end">
-                <div class="font-medium text-gray-500">
-                    <span class="text-gray-900 font-bold text-xl tracking-tight" id="ui-total-qty">0</span>개 펀딩중
-                </div>
-                <div class="text-gray-400 font-bold bg-gray-50 px-2 py-1 rounded">목표 1,000개</div>
+            <div class="text-right text-xs font-bold text-gray-400 px-1">
+                목표 1,000개
             </div>
             
             <!-- 공지사항 텍스트로 강조 -->
