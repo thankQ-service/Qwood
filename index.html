@@ -7,7 +7,6 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
-    <!-- 고가독성 폰트 Pretendard 적용 -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
     
     <script>
@@ -26,6 +25,7 @@
             }
         }
     </script>
+    
     <style>
         body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background-color: #f3f4f6; letter-spacing: -0.01em; }
         .hide-scroll::-webkit-scrollbar { display: none; }
@@ -39,6 +39,7 @@
 <body class="text-gray-800 antialiased">
 
     <div class="max-w-2xl mx-auto bg-white min-h-screen shadow-lg relative pb-16">
+        
         <!-- Header -->
         <header class="sticky top-0 bg-white/90 backdrop-blur-md z-30 border-b border-gray-100 px-5 py-4 flex justify-between items-center">
             <div class="flex items-center gap-2">
@@ -62,7 +63,6 @@
                 <h2 class="text-2xl font-extrabold text-gray-900 leading-tight">프리미엄 장작을<br>공동구매로 더 저렴하게</h2>
             </div>
             
-            <!-- Grid Layout for 3 Images -->
             <div class="grid grid-cols-3 gap-2 mb-8">
                 <div class="aspect-square rounded-xl overflow-hidden shadow-sm border border-gray-100">
                     <img src="https://i.postimg.cc/J4RS4jCV/box-stack.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="박스 장작 적재">
@@ -75,10 +75,10 @@
                 </div>
             </div>
 
-            <!-- Enhanced Advantages List -->
             <div class="space-y-4 mt-8">
                 <h3 class="font-bold text-gray-900 text-lg mb-4 text-center">Q장작만의 완벽한 디테일</h3>
                 <div class="grid grid-cols-1 gap-3">
+                    <!-- Point 1 -->
                     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
                         <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 1</div>
                         <div>
@@ -86,6 +86,7 @@
                             <div class="text-sm text-gray-600 leading-snug">연기 발생을 최소화하고 불멍의 즐거움을 극대화하는 최적의 프리미엄 건조 상태를 자랑합니다.</div>
                         </div>
                     </div>
+                    <!-- Point 2 -->
                     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
                         <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 2</div>
                         <div>
@@ -93,6 +94,7 @@
                             <div class="text-sm text-gray-600 leading-snug">나무 껍질이나 부스러기가 흩날리지 않아 텐트 내부나 차량 트렁크를 쾌적하게 유지할 수 있습니다.</div>
                         </div>
                     </div>
+                    <!-- Point 3 -->
                     <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
                         <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 3</div>
                         <div>
@@ -104,7 +106,6 @@
             </div>
         </div>
 
-        <!-- Product Info (Pricing) -->
         <div class="px-5 py-10 border-b border-gray-100 bg-white relative">
             <div class="relative z-10">
                 <div class="text-center mb-6">
@@ -135,8 +136,8 @@
             </div>
         </div>
 
-        <!-- Funding Status -->
         <div class="px-5 py-10 border-b border-gray-100 bg-white text-center">
+            
             <div class="mb-6">
                 <h2 class="text-2xl font-extrabold text-brand mb-4 tracking-tight">추석 전까지 배송완료 예정.</h2>
                 <div class="inline-flex flex-col items-center bg-brand-light px-6 py-3 rounded-2xl shadow-sm border border-brand/20">
@@ -161,14 +162,13 @@
                 <div class="text-gray-400 font-bold bg-gray-50 px-2 py-1 rounded">목표 1,000개</div>
             </div>
             
-            <!-- 추가된 안내 문구 -->
+            <!-- 공지사항 텍스트로 강조 -->
             <div class="mt-6 bg-brand-light/40 border border-brand/20 rounded-xl p-4 text-center">
                 <p class="text-sm font-bold text-brand mb-1">[공지] 1,000개 달성 시 조기 마감될 수 있습니다.</p>
                 <p class="text-xs text-gray-600">※ 배송은 추석 전까지 순차적으로 완료됩니다.</p>
             </div>
         </div>
 
-        <!-- Order Form -->
         <div class="px-5 py-10 bg-gray-50 border-t border-gray-100">
             <div class="text-center mb-8">
                 <h2 class="font-extrabold text-2xl text-gray-900">공동구매 신청서</h2>
@@ -177,7 +177,6 @@
             
             <form id="order-form" class="space-y-8">
                 
-                <!-- Quantities -->
                 <div class="space-y-4">
                     <label class="block text-sm font-bold text-gray-900">수량 선택 <span class="text-xs font-normal text-gray-500 ml-1">(최소 합산 100개)</span></label>
                     
@@ -261,8 +260,8 @@
 
                 <!-- Total Amount Summary -->
                 <div class="bg-brand text-white rounded-2xl p-6 mt-8 shadow-lg flex justify-between items-center">
-                    <div class="text-sm font-bold text-white/90 leading-tight">
-                        예상 총 결제금액<br><span class="text-xs font-normal opacity-80">(달성 시)</span>
+                    <div class="text-sm font-medium text-white/90 leading-tight">
+                        예상 총 결제금액<br><span class="text-xs opacity-80">(달성 시)</span>
                     </div>
                     <div class="text-right">
                         <span class="text-3xl font-extrabold" id="ui-total-price">0</span>
@@ -274,7 +273,7 @@
                 <div class="bg-white border border-gray-200 rounded-xl p-5 mt-4 text-center shadow-sm">
                     <p class="text-red-500 font-bold text-sm mb-3">1시간 이내에 미입금시 자동취소 되어 집니다.</p>
                     <div class="text-gray-800 text-sm space-y-1">
-                        <p>국민은행 <span class="font-bold text-base">032901-04-313210</span></p>
+                        <p>국민은행 <span class="font-bold text-base tracking-wide">032901-04-313210</span></p>
                         <p class="text-gray-500">예금주 : (주)하비비커뮤니케이션</p>
                     </div>
                 </div>
@@ -286,20 +285,17 @@
         </div>
 
         <!-- Footer -->
-        <footer class="py-8 text-center text-xs text-gray-400 bg-white border-t border-gray-100">
-        <!-- Footer -->
         <footer class="py-8 text-center text-xs text-gray-400 bg-gray-50 border-t border-gray-200">
             <p>본 공동구매는 땡큐캠핑 제휴 캠핑장 전용입니다.</p>
             <button id="btn-admin-login" class="mt-4 text-gray-300 hover:text-gray-500 transition-colors focus:outline-none">Admin</button>
         </footer>
     </div>
 
-    <!-- Custom Alert Modal -->
+    <!-- Custom Alert Modal (Success Receipt) -->
     <div id="modal-alert" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden opacity-0 transition-opacity">
         <div class="bg-white w-[90%] max-w-sm rounded-2xl p-6 shadow-xl transform scale-95 transition-transform" id="modal-alert-content">
-            <h3 class="text-lg font-bold text-gray-900 mb-2" id="alert-title">알림</h3>
-            <div class="text-sm text-gray-600 mb-6 w-full" id="alert-message">메시지 내용</div>
-            <button id="btn-alert-close" class="w-full bg-brand text-white font-medium py-3 rounded-xl">확인</button>
+            <div class="text-center w-full" id="alert-message">메시지 내용</div>
+            <button id="btn-alert-close" class="w-full bg-brand text-white font-medium py-3 rounded-xl mt-5">확인</button>
         </div>
     </div>
 
@@ -326,7 +322,6 @@
         </header>
 
         <div class="p-5 overflow-y-auto flex-1 hide-scroll">
-            
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                     <div class="text-xs text-gray-500 mb-1">총 주문 건수</div>
@@ -386,7 +381,6 @@
                     <div><label class="text-xs text-gray-500">박스 장작 수량</label><input type="number" id="edit-box" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
                 </div>
                 
-                <!-- 추가된 실패 옵션 수정란 -->
                 <div class="mt-2">
                     <label class="text-xs text-gray-500">실패 시 옵션</label>
                     <select id="edit-fail-option" class="w-full border-b border-gray-300 py-1 outline-none text-sm bg-white">
@@ -414,7 +408,6 @@
                 </div>
             </div>
             <div class="flex gap-2 mt-6">
-                <!-- 추가된 삭제 버튼 -->
                 <button id="btn-edit-delete" class="flex-[0.5] bg-red-50 text-red-600 font-bold py-3 rounded-xl hover:bg-red-100 transition-colors">삭제</button>
                 <button id="btn-edit-cancel" class="flex-1 bg-gray-200 text-gray-700 font-medium py-3 rounded-xl">취소</button>
                 <button id="btn-edit-save" class="flex-1 bg-brand text-white font-medium py-3 rounded-xl">저장</button>
@@ -422,34 +415,65 @@
         </div>
     </div>
 
-
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Global Setup
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'q-firewood-funding';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-            apiKey: "demo-key",
-            projectId: "demo-project"
-        };
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        // ==========================================
+        // 1. 파이어베이스 초기 설정 (대표님 고유 키값 적용 완료)
+        // ==========================================
+        let config;
+        
+        // AI 작업 환경과 대표님 실제 깃허브 배포 환경을 모두 완벽하게 호환하기 위한 자동 감지 코드
+        if (typeof __firebase_config !== 'undefined') {
+            config = JSON.parse(__firebase_config); // AI 테스트 화면용 설정
+        } else {
+            // 대표님 실제 파이어베이스 정보 (깃허브 배포 시 작동)
+            config = {
+                apiKey: "AIzaSyD0AK3-NEpvHWNU4kHPu2x-QLFtXdcISxM",
+                authDomain: "qwood-d92fb.firebaseapp.com",
+                projectId: "qwood-d92fb",
+                storageBucket: "qwood-d92fb.firebasestorage.app",
+                messagingSenderId: "701134104003",
+                appId: "1:701134104003:web:167e1c815988ec7c874976",
+                measurementId: "G-GQFS4T7LBJ"
+            };
+        }
 
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(config);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        
+        // DB 저장소 경로 자동 분기 처리 (안전장치)
+        const currentAppId = typeof __app_id !== 'undefined' ? __app_id : 'q-firewood-app';
         const collectionPath = 'q_firewood_orders';
         
+        // 데이터 경로 함수
+        function getOrdersCollection() {
+            if (typeof __app_id !== 'undefined') {
+                return collection(db, 'artifacts', currentAppId, 'public', 'data', collectionPath);
+            } else {
+                return collection(db, collectionPath); // 실제 깃허브에서는 /q_firewood_orders 경로 사용
+            }
+        }
+        
+        function getOrderDoc(id) {
+            if (typeof __app_id !== 'undefined') {
+                return doc(db, 'artifacts', currentAppId, 'public', 'data', collectionPath, id);
+            } else {
+                return doc(db, collectionPath, id);
+            }
+        }
+
         let allOrders = [];
         let isAuthReady = false;
 
         // Custom UI Alert System
-        function showAlert(title, message) {
+        function showAlert(messageHTML) {
             const modal = document.getElementById('modal-alert');
             const content = document.getElementById('modal-alert-content');
-            document.getElementById('alert-title').innerText = title;
-            document.getElementById('alert-message').innerHTML = message;
+            document.getElementById('alert-message').innerHTML = messageHTML;
             
             modal.classList.remove('hidden');
             setTimeout(() => {
@@ -468,23 +492,31 @@
 
         async function initAuth() {
             try {
-                if (initialAuthToken) {
-                    await signInWithCustomToken(auth, initialAuthToken);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
-                    await signInAnonymously(auth);
+                    await signInAnonymously(auth); // 실제 깃허브 배포 시 익명 로그인 작동
                 }
                 isAuthReady = true;
                 listenToOrders();
             } catch (error) {
                 console.error("Auth Error:", error);
-                showAlert("연결 오류", "서버 연결에 실패했습니다. 페이지를 새로고침 해주세요.");
+                const errorCode = error.code || error.message || "알 수 없는 오류";
+                showAlert(`
+                    <p class="text-red-500 font-bold mb-2">서버 연결 오류</p>
+                    <p class="text-sm text-gray-800 font-bold mb-2">원인: ${errorCode}</p>
+                    <p class="text-xs text-gray-600 mb-2 bg-gray-100 p-2 rounded">
+                        1. 바탕화면에서 파일을 직접 실행(file://)하면 차단됩니다. 깃허브 주소(https://)로 접속하세요.<br><br>
+                        2. 파이어베이스 [Authentication] -> [로그인 방법]에서 '익명'이 켜져있는지 확인하세요.
+                    </p>
+                `);
             }
         }
 
         function listenToOrders() {
             if (!auth.currentUser) return;
 
-            const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', collectionPath);
+            const ordersRef = getOrdersCollection();
             
             onSnapshot(ordersRef, (snapshot) => {
                 allOrders = [];
@@ -580,7 +612,7 @@
             e.preventDefault();
             
             if (!isAuthReady || !auth.currentUser) {
-                showAlert("오류", "시스템 초기화 중입니다. 잠시 후 다시 시도해주세요.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">초기화 중</p><p class="text-sm">시스템 연결 중입니다. 잠시 후 다시 시도해주세요.</p>`);
                 return;
             }
 
@@ -588,7 +620,7 @@
             const boxQty = parseInt(inputBox.value) || 0;
             
             if (netQty + boxQty < 100) {
-                showAlert("수량 부족", "망 장작과 박스 장작 합산 100개 이상부터 신청 가능합니다.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">수량 부족</p><p class="text-sm">망 장작과 박스 장작 합산 100개 이상부터 신청 가능합니다.</p>`);
                 return;
             }
 
@@ -604,55 +636,48 @@
             submitBtn.innerText = "처리중...";
             submitBtn.classList.add('opacity-75');
 
+            const totalPrice = (netQty * 5500) + (boxQty * 6000);
+
+            // 영수증 형태의 상세 팝업 메시지
+            const successMsg = `
+                <div class="mt-2 text-center">
+                    <p class="font-bold text-gray-900 text-lg mb-2">공동구매 신청이 완료 되었습니다.</p>
+                    <p class="text-red-500 font-bold text-sm mb-5">1시간 이내에 미입금시 자동취소 되어 집니다.</p>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 text-left text-sm space-y-3">
+                        <div>
+                            <span class="text-gray-500 text-xs block mb-1">은행</span>
+                            <p class="font-bold text-gray-800">국민은행</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-xs block mb-1">계좌번호</span>
+                            <p class="font-bold text-brand tracking-wide text-base">032901-04-313210</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-xs block mb-1">예금주</span>
+                            <p class="font-bold text-gray-800">(주)하비비커뮤니케이션</p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-200">
+                            <span class="text-gray-500 text-xs block mb-1">입금하실 금액</span>
+                            <p class="font-extrabold text-brand text-2xl text-right">${totalPrice.toLocaleString()}원</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
             try {
-                const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', collectionPath);
+                const ordersRef = getOrdersCollection();
                 await addDoc(ordersRef, {
-                    netQty,
-                    boxQty,
-                    failOption,
-                    campName,
-                    repName,
-                    phone,
-                    address,
-                    depositor,
-                    paymentStatus: '대기',
-                    invoiceStatus: '미발행',
-                    createdAt: serverTimestamp(),
+                    netQty, boxQty, failOption, campName, repName, phone, address, depositor,
+                    paymentStatus: '대기', invoiceStatus: '미발행', createdAt: serverTimestamp(),
                     userId: auth.currentUser.uid
                 });
                 
-                const totalPrice = (netQty * 5500) + (boxQty * 6000);
-                const successMsg = `
-                    <div class="text-center mt-2">
-                        <p class="font-bold text-gray-800 text-base mb-2">공동구매 신청이 완료 되었습니다.</p>
-                        <p class="text-red-500 font-bold text-sm mb-4">1시간 이내에 미입금시 자동취소 되어 집니다.</p>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 text-left text-sm space-y-2">
-                            <div>
-                                <span class="text-gray-500 text-xs block mb-0.5">은행</span>
-                                <p class="font-bold text-gray-800">국민은행</p>
-                            </div>
-                            <div>
-                                <span class="text-gray-500 text-xs block mb-0.5">계좌번호</span>
-                                <p class="font-bold text-gray-800 tracking-wide">032901-04-313210</p>
-                            </div>
-                            <div>
-                                <span class="text-gray-500 text-xs block mb-0.5">예금주</span>
-                                <p class="font-bold text-gray-800">(주)하비비커뮤니케이션</p>
-                            </div>
-                            <div class="pt-3 mt-3 border-t border-gray-200">
-                                <span class="text-gray-500 text-xs block mb-1">입금하실 금액</span>
-                                <p class="font-extrabold text-brand text-xl text-right">${totalPrice.toLocaleString()}원</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                showAlert("신청 완료", successMsg);
+                showAlert(successMsg);
                 document.getElementById('order-form').reset();
                 calculateCurrentPrice();
             } catch (error) {
                 console.error("Order submit error:", error);
-                showAlert("저장 실패", "접수 중 문제가 발생했습니다. 다시 시도해주세요.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">저장 실패</p><p class="text-sm">접수 중 문제가 발생했습니다. 다시 시도해주세요.</p>`);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerText = "공동구매 신청하기";
@@ -689,7 +714,7 @@
                     openAdminDashboard();
                 }, 200);
             } else {
-                showAlert("인증 실패", "비밀번호가 일치하지 않습니다.");
+                showAlert(`<p class="text-red-500 font-bold">인증 실패</p><p class="text-sm mt-2">비밀번호가 일치하지 않습니다.</p>`);
             }
         });
 
@@ -754,7 +779,7 @@
             document.getElementById('edit-address').value = order.address;
             document.getElementById('edit-net').value = order.netQty;
             document.getElementById('edit-box').value = order.boxQty;
-            document.getElementById('edit-fail-option').value = order.failOption || '배송비 추가'; // 실패옵션 바인딩
+            document.getElementById('edit-fail-option').value = order.failOption || '배송비 추가'; 
             document.getElementById('edit-payment').value = order.paymentStatus || '대기';
             document.getElementById('edit-invoice').value = order.invoiceStatus || '미발행';
 
@@ -777,7 +802,7 @@
 
         document.getElementById('btn-edit-save').addEventListener('click', async () => {
             const id = document.getElementById('edit-id').value;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionPath, id);
+            const docRef = getOrderDoc(id);
             
             try {
                 await updateDoc(docRef, {
@@ -787,7 +812,7 @@
                     address: document.getElementById('edit-address').value,
                     netQty: parseInt(document.getElementById('edit-net').value) || 0,
                     boxQty: parseInt(document.getElementById('edit-box').value) || 0,
-                    failOption: document.getElementById('edit-fail-option').value, // 실패옵션 업데이트
+                    failOption: document.getElementById('edit-fail-option').value, 
                     paymentStatus: document.getElementById('edit-payment').value,
                     invoiceStatus: document.getElementById('edit-invoice').value
                 });
@@ -795,28 +820,29 @@
                 document.getElementById('btn-edit-cancel').click();
             } catch (error) {
                 console.error("Update error:", error);
-                showAlert("오류", "수정사항 저장에 실패했습니다.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">저장 실패</p><p class="text-sm">수정사항 저장에 실패했습니다.</p>`);
             }
         });
 
         document.getElementById('btn-edit-delete').addEventListener('click', async () => {
+            if(!confirm("정말 이 주문 내역을 영구적으로 삭제하시겠습니까?")) return;
+
             const id = document.getElementById('edit-id').value;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionPath, id);
+            const docRef = getOrderDoc(id);
             
             try {
-                // Delete the document directly from Firestore
                 await deleteDoc(docRef);
                 document.getElementById('btn-edit-cancel').click();
-                showAlert("삭제 완료", "주문 내역이 정상적으로 삭제되었습니다.");
+                showAlert(`<p class="text-brand font-bold mb-2">삭제 완료</p><p class="text-sm">주문 내역이 정상적으로 삭제되었습니다.</p>`);
             } catch (error) {
                 console.error("Delete error:", error);
-                showAlert("오류", "삭제 중 문제가 발생했습니다.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">오류</p><p class="text-sm">삭제 중 문제가 발생했습니다.</p>`);
             }
         });
 
         document.getElementById('btn-export-excel').addEventListener('click', () => {
             if (allOrders.length === 0) {
-                showAlert("다운로드 불가", "다운로드할 데이터가 없습니다.");
+                showAlert(`<p class="text-red-500 font-bold mb-2">다운로드 불가</p><p class="text-sm">다운로드할 데이터가 없습니다.</p>`);
                 return;
             }
 
@@ -837,7 +863,6 @@
 
             const worksheet = XLSX.utils.json_to_sheet(exportData);
             
-            // Adjust column widths
             const wscols = [
                 {wch:5}, {wch:15}, {wch:10}, {wch:15}, {wch:30}, {wch:15}, 
                 {wch:8}, {wch:8}, {wch:25}, {wch:15}, {wch:10}, {wch:10}
