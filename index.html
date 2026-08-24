@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>땡큐캠핑 Q장작 공동구매</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    <!-- 고가독성 폰트 Pretendard 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#E87000',
+                        'brand-hover': '#CC6200',
+                        'brand-light': '#FFF0E5'
+                    },
+                    fontFamily: {
+                        sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background-color: #f3f4f6; letter-spacing: -0.01em; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .modal-enter { opacity: 0; transform: scale(0.95); transition: all 0.2s ease-out; }
+        .modal-enter-active { opacity: 1; transform: scale(1); }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="max-w-2xl mx-auto bg-white min-h-screen shadow-lg relative pb-16">
+        <!-- Header -->
+        <header class="sticky top-0 bg-white/90 backdrop-blur-md z-30 border-b border-gray-100 px-5 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="https://i.postimg.cc/fRdwYxyp/common.jpg" alt="땡큐캠핑 로고" class="h-6 w-auto rounded">
+                <div class="font-bold text-xl text-brand tracking-tight">THANKQ CAMPING</div>
+            </div>
+            <div class="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-sm">포천/양평 한정</div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="w-full bg-brand-light py-12 px-5 text-center">
+            <span class="inline-block bg-brand text-white text-xs font-bold px-3 py-1 rounded-full mb-3 shadow-sm tracking-wide">땡큐캠핑 제휴캠핑장을 위한 혜택</span>
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Q장작 공동구매</h1>
+            <p class="text-gray-600 text-sm font-medium">1,000망 달성 시 특별 단가 적용</p>
+        </div>
+
+        <!-- Product Presentation -->
+        <div class="px-5 py-10 bg-white border-b border-gray-100">
+            <div class="text-center mb-8">
+                <span class="inline-block bg-brand-light text-brand text-xs font-bold px-3 py-1 rounded-full mb-3">모이면 싸진다!</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 leading-tight">프리미엄 장작을<br>공동구매로 더 저렴하게</h2>
+            </div>
+            
+            <!-- Grid Layout for 3 Images -->
+            <div class="grid grid-cols-3 gap-2 mb-8">
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://i.postimg.cc/J4RS4jCV/box-stack.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="박스 장작 적재">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://i.postimg.cc/HsTFsb1G/box-single.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="박스 장작 단품">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="https://i.postimg.cc/yY72Y04w/box-inside.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="박스 장작 내부">
+                </div>
+            </div>
+
+            <!-- Enhanced Advantages List -->
+            <div class="space-y-4 mt-8">
+                <h3 class="font-bold text-gray-900 text-lg mb-4 text-center">Q장작만의 완벽한 디테일</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
+                        <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 1</div>
+                        <div>
+                            <div class="font-bold text-gray-900 mb-1">최상의 연소, 함수율 15% 미만</div>
+                            <div class="text-sm text-gray-600 leading-snug">연기 발생을 최소화하고 불멍의 즐거움을 극대화하는 최적의 프리미엄 건조 상태를 자랑합니다.</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
+                        <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 2</div>
+                        <div>
+                            <div class="font-bold text-gray-900 mb-1">깔끔한 전용 박스 포장</div>
+                            <div class="text-sm text-gray-600 leading-snug">나무 껍질이나 부스러기가 흩날리지 않아 텐트 내부나 차량 트렁크를 쾌적하게 유지할 수 있습니다.</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center gap-3">
+                        <div class="bg-brand text-white text-xs font-bold px-2 py-1 rounded shrink-0">POINT 3</div>
+                        <div>
+                            <div class="font-bold text-gray-900 mb-1">공간 효율을 높인 완벽한 적재</div>
+                            <div class="text-sm text-gray-600 leading-snug">캠핑장 매점이나 창고, 이동 시 '테트리스' 하듯 빈틈없이 깔끔하고 쉽게 쌓아서 보관하기 좋습니다.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Info (Pricing) -->
+        <div class="px-5 py-10 border-b border-gray-100 bg-white relative">
+            <div class="relative z-10">
+                <div class="text-center mb-6">
+                    <span class="text-brand font-bold text-sm mb-1 block">1,000개 달성 시 특별 단가</span>
+                    <h2 class="font-extrabold text-2xl text-gray-900">공동구매 타임세일</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6 pt-2 px-1">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 text-center relative shadow-sm flex flex-col justify-center">
+                        <div class="text-gray-500 font-bold mb-1 mt-1">망 장작</div>
+                        <div class="text-2xl font-extrabold text-gray-900 flex justify-center items-baseline gap-1">
+                            5,500<span class="text-base font-medium text-gray-500">원</span>
+                        </div>
+                    </div>
+                    <div class="bg-brand-light p-5 rounded-2xl border-2 border-brand text-center relative shadow-md transform scale-105 z-10 flex flex-col justify-center">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm whitespace-nowrap tracking-wide">추천 옵션</div>
+                        <div class="text-brand font-bold mb-1 mt-1">박스 장작</div>
+                        <div class="text-3xl font-extrabold text-brand flex justify-center items-baseline gap-1">
+                            6,000<span class="text-base font-medium text-brand/70">원</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-600 bg-gray-50 p-4 rounded-xl leading-relaxed border border-gray-200 text-center">
+                    * 포천, 양평 지역 캠핑장 전용 상품입니다.<br>
+                    * 목표 미달성 시 선택하신 옵션으로 처리됩니다.<br>
+                    * 최소 신청 수량은 합산 100개부터 가능합니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- Funding Status -->
+        <div class="px-5 py-10 border-b border-gray-100 bg-white text-center">
+            <div class="mb-6">
+                <h2 class="text-2xl font-extrabold text-brand mb-4 tracking-tight">추석 전까지 배송완료 예정.</h2>
+                <div class="inline-flex flex-col items-center bg-brand-light px-6 py-3 rounded-2xl shadow-sm border border-brand/20">
+                    <span class="text-sm font-bold text-gray-700 mb-1">9월 18일 마감까지</span>
+                    <div class="text-xl font-extrabold text-brand tracking-wide"><span id="ui-dday">시간 계산중...</span> 남음</div>
+                </div>
+            </div>
+            
+            <div class="mb-5">
+                <span class="text-5xl font-extrabold text-gray-900 tracking-tighter" id="ui-progress-percent">0%</span>
+                <span class="text-xl text-gray-500 font-bold ml-1">달성</span>
+            </div>
+            
+            <div class="w-full bg-gray-100 rounded-full h-4 mb-4 overflow-hidden shadow-inner">
+                <div id="ui-progress-bar" class="bg-brand h-4 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            
+            <div class="flex justify-between text-sm px-1 items-end">
+                <div class="font-medium text-gray-500">
+                    <span class="text-gray-900 font-bold text-xl tracking-tight" id="ui-total-qty">0</span>개 펀딩중
+                </div>
+                <div class="text-gray-400 font-bold bg-gray-50 px-2 py-1 rounded">목표 1,000개</div>
+            </div>
+            
+            <!-- 추가된 안내 문구 -->
+            <div class="mt-6 bg-brand-light/40 border border-brand/20 rounded-xl p-4 text-center">
+                <p class="text-sm font-bold text-brand mb-1">[공지] 1,000개 달성 시 조기 마감될 수 있습니다.</p>
+                <p class="text-xs text-gray-600">※ 배송은 추석 전까지 순차적으로 완료됩니다.</p>
+            </div>
+        </div>
+
+        <!-- Order Form -->
+        <div class="px-5 py-10 bg-gray-50 border-t border-gray-100">
+            <div class="text-center mb-8">
+                <h2 class="font-extrabold text-2xl text-gray-900">공동구매 신청서</h2>
+                <p class="text-sm text-gray-500 mt-2">정확한 배송을 위해 정보를 꼼꼼히 확인해주세요.</p>
+            </div>
+            
+            <form id="order-form" class="space-y-8">
+                
+                <!-- Quantities -->
+                <div class="space-y-4">
+                    <label class="block text-sm font-bold text-gray-900">수량 선택 <span class="text-xs font-normal text-gray-500 ml-1">(최소 합산 100개)</span></label>
+                    
+                    <!-- 망 장작 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm transition-all focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold text-gray-800">망 장작</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="input-net" min="0" value="0" class="w-24 text-right bg-transparent border-none focus:ring-0 text-2xl font-extrabold text-brand p-0" required>
+                                <span class="text-gray-500 font-medium">개</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="addQuantity('input-net', 100)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+100</button>
+                            <button type="button" onclick="addQuantity('input-net', 200)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+200</button>
+                            <button type="button" onclick="addQuantity('input-net', 300)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+300</button>
+                            <button type="button" onclick="setQuantity('input-net', 0)" class="px-4 py-2 text-sm font-semibold bg-gray-100 text-gray-500 rounded-lg hover:bg-gray-200 transition-colors">초기화</button>
+                        </div>
+                    </div>
+
+                    <!-- 박스 장작 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm transition-all focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold text-gray-800">박스 장작</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="input-box" min="0" value="0" class="w-24 text-right bg-transparent border-none focus:ring-0 text-2xl font-extrabold text-brand p-0" required>
+                                <span class="text-gray-500 font-medium">개</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="addQuantity('input-box', 100)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+100</button>
+                            <button type="button" onclick="addQuantity('input-box', 200)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+200</button>
+                            <button type="button" onclick="addQuantity('input-box', 300)" class="flex-1 py-2 text-sm font-semibold bg-brand-light/50 border border-brand/20 rounded-lg text-brand hover:bg-brand-light transition-colors">+300</button>
+                            <button type="button" onclick="setQuantity('input-box', 0)" class="px-4 py-2 text-sm font-semibold bg-gray-100 text-gray-500 rounded-lg hover:bg-gray-200 transition-colors">초기화</button>
+                        </div>
+                    </div>
+
+                    <div class="text-right text-base font-bold text-gray-900 pt-2" id="ui-total-selected">총 0개 선택</div>
+                </div>
+
+                <!-- Fail Option -->
+                <div class="space-y-3">
+                    <label class="block text-base font-extrabold text-red-600">미달성 시 옵션 선택 <span class="text-sm font-normal text-gray-500 ml-1">(공동구매 1000개 미달성시)</span></label>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3.5 border border-gray-200 rounded-xl cursor-pointer bg-white hover:bg-brand-light/30 hover:border-brand/50 transition-colors">
+                            <input type="radio" name="fail_option" value="배송비 추가" class="w-4 h-4 text-brand focus:ring-brand border-gray-300" checked>
+                            <span class="ml-3 text-sm font-medium text-gray-800">배송비 추가 결제 후 수령</span>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-gray-200 rounded-xl cursor-pointer bg-white hover:bg-brand-light/30 hover:border-brand/50 transition-colors">
+                            <input type="radio" name="fail_option" value="공급가 변경" class="w-4 h-4 text-brand focus:ring-brand border-gray-300">
+                            <span class="ml-3 text-sm font-medium text-gray-800">공급가 변경 수령 (망 6,500원 / 박스 7,000원)</span>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-gray-200 rounded-xl cursor-pointer bg-white hover:bg-brand-light/30 hover:border-brand/50 transition-colors">
+                            <input type="radio" name="fail_option" value="취소" class="w-4 h-4 text-brand focus:ring-brand border-gray-300">
+                            <span class="ml-3 text-sm font-medium text-gray-800">위약금 없이 취소</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Shipping Info -->
+                <div class="space-y-4">
+                    <label class="block text-sm font-bold text-gray-900">배송지 정보</label>
+                    
+                    <div>
+                        <input type="text" id="input-camp" placeholder="캠핑장명" class="w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="text" id="input-name" placeholder="대표자명" class="w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium" required>
+                        <input type="tel" id="input-phone" placeholder="연락처 (숫자만)" class="w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium" required>
+                    </div>
+                    
+                    <div>
+                        <input type="text" id="input-address" placeholder="배송지 상세 주소" class="w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium" required>
+                    </div>
+                    
+                    <div>
+                        <input type="text" id="input-depositor" placeholder="입금자명 (캠핑장명과 동일하게 입력)" class="w-full px-4 py-3.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium" required>
+                    </div>
+                </div>
+
+                <!-- Total Amount Summary -->
+                <div class="bg-brand text-white rounded-2xl p-6 mt-8 shadow-lg flex justify-between items-center">
+                    <div class="text-sm font-bold text-white/90 leading-tight">
+                        예상 총 결제금액<br><span class="text-xs font-normal opacity-80">(달성 시)</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-3xl font-extrabold" id="ui-total-price">0</span>
+                        <span class="text-base font-medium text-white/90 ml-1">원</span>
+                    </div>
+                </div>
+
+                <!-- Account Info always visible -->
+                <div class="bg-white border border-gray-200 rounded-xl p-5 mt-4 text-center shadow-sm">
+                    <p class="text-red-500 font-bold text-sm mb-3">1시간 이내에 미입금시 자동취소 되어 집니다.</p>
+                    <div class="text-gray-800 text-sm space-y-1">
+                        <p>국민은행 <span class="font-bold text-base">032901-04-313210</span></p>
+                        <p class="text-gray-500">예금주 : (주)하비비커뮤니케이션</p>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-4 rounded-2xl transition-colors shadow-md mt-4 text-lg">
+                    공동구매 신청하기
+                </button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="py-8 text-center text-xs text-gray-400 bg-white border-t border-gray-100">
+        <!-- Footer -->
+        <footer class="py-8 text-center text-xs text-gray-400 bg-gray-50 border-t border-gray-200">
+            <p>본 공동구매는 땡큐캠핑 제휴 캠핑장 전용입니다.</p>
+            <button id="btn-admin-login" class="mt-4 text-gray-300 hover:text-gray-500 transition-colors focus:outline-none">Admin</button>
+        </footer>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="modal-alert" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden opacity-0 transition-opacity">
+        <div class="bg-white w-[90%] max-w-sm rounded-2xl p-6 shadow-xl transform scale-95 transition-transform" id="modal-alert-content">
+            <h3 class="text-lg font-bold text-gray-900 mb-2" id="alert-title">알림</h3>
+            <div class="text-sm text-gray-600 mb-6 w-full" id="alert-message">메시지 내용</div>
+            <button id="btn-alert-close" class="w-full bg-brand text-white font-medium py-3 rounded-xl">확인</button>
+        </div>
+    </div>
+
+    <!-- Admin Password Prompt Modal -->
+    <div id="modal-password" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden opacity-0 transition-opacity">
+        <div class="bg-white w-[90%] max-w-sm rounded-2xl p-6 shadow-xl transform scale-95 transition-transform" id="modal-password-content">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">관리자 인증</h3>
+            <input type="password" id="input-password" placeholder="비밀번호 입력" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand mb-4">
+            <div class="flex gap-2">
+                <button id="btn-pwd-cancel" class="flex-1 bg-gray-200 text-gray-700 font-medium py-3 rounded-xl">취소</button>
+                <button id="btn-pwd-confirm" class="flex-1 bg-brand text-white font-medium py-3 rounded-xl">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Full Screen) -->
+    <div id="admin-dashboard" class="fixed inset-0 bg-gray-50 z-40 hidden flex-col overflow-hidden">
+        <header class="bg-white border-b border-gray-200 px-5 py-4 flex justify-between items-center shadow-sm shrink-0">
+            <h1 class="font-bold text-lg text-gray-900">관리자 대시보드</h1>
+            <div class="flex gap-2 text-sm">
+                <button id="btn-export-excel" class="bg-green-600 text-white px-3 py-1.5 rounded-lg font-medium hover:bg-green-700 transition-colors">엑셀 다운로드</button>
+                <button id="btn-admin-close" class="bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg font-medium hover:bg-gray-300 transition-colors">닫기</button>
+            </div>
+        </header>
+
+        <div class="p-5 overflow-y-auto flex-1 hide-scroll">
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-xs text-gray-500 mb-1">총 주문 건수</div>
+                    <div class="text-xl font-bold" id="admin-stat-orders">0건</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-xs text-gray-500 mb-1">총 펀딩 수량</div>
+                    <div class="text-xl font-bold text-brand" id="admin-stat-qty">0개</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-xs text-gray-500 mb-1">망 장작 수량</div>
+                    <div class="text-xl font-bold text-gray-800" id="admin-stat-net">0개</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-xs text-gray-500 mb-1">박스 장작 수량</div>
+                    <div class="text-xl font-bold text-gray-800" id="admin-stat-box">0개</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left whitespace-nowrap">
+                        <thead class="text-xs text-gray-500 bg-gray-50 uppercase">
+                            <tr>
+                                <th class="px-4 py-3 font-medium">캠핑장명</th>
+                                <th class="px-4 py-3 font-medium">대표자</th>
+                                <th class="px-4 py-3 font-medium">연락처</th>
+                                <th class="px-4 py-3 font-medium text-right">망(개)</th>
+                                <th class="px-4 py-3 font-medium text-right">박스(개)</th>
+                                <th class="px-4 py-3 font-medium">실패옵션</th>
+                                <th class="px-4 py-3 font-medium">입금상태</th>
+                                <th class="px-4 py-3 font-medium">계산서</th>
+                                <th class="px-4 py-3 font-medium text-center">관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-gray-100">
+                            <!-- Data rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Modal -->
+    <div id="modal-edit" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden opacity-0 transition-opacity">
+        <div class="bg-white w-[90%] max-w-md rounded-2xl p-6 shadow-xl transform scale-95 transition-transform" id="modal-edit-content">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">주문 수정</h3>
+            <input type="hidden" id="edit-id">
+            <div class="space-y-4 max-h-[60vh] overflow-y-auto hide-scroll px-1">
+                <div><label class="text-xs text-gray-500">캠핑장명</label><input type="text" id="edit-camp" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                <div><label class="text-xs text-gray-500">대표자명</label><input type="text" id="edit-name" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                <div><label class="text-xs text-gray-500">연락처</label><input type="text" id="edit-phone" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                <div><label class="text-xs text-gray-500">주소</label><input type="text" id="edit-address" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="text-xs text-gray-500">망 장작 수량</label><input type="number" id="edit-net" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                    <div><label class="text-xs text-gray-500">박스 장작 수량</label><input type="number" id="edit-box" class="w-full border-b border-gray-300 py-1 focus:border-brand outline-none text-sm"></div>
+                </div>
+                
+                <!-- 추가된 실패 옵션 수정란 -->
+                <div class="mt-2">
+                    <label class="text-xs text-gray-500">실패 시 옵션</label>
+                    <select id="edit-fail-option" class="w-full border-b border-gray-300 py-1 outline-none text-sm bg-white">
+                        <option value="배송비 추가">배송비 추가 결제 후 수령</option>
+                        <option value="공급가 변경">공급가 변경 수령 (망 6,500원 / 박스 7,000원)</option>
+                        <option value="취소">위약금 없이 취소</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs text-gray-500">입금 상태</label>
+                        <select id="edit-payment" class="w-full border-b border-gray-300 py-1 outline-none text-sm bg-white">
+                            <option value="대기">대기</option>
+                            <option value="입금완료">입금완료</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">계산서 발행</label>
+                        <select id="edit-invoice" class="w-full border-b border-gray-300 py-1 outline-none text-sm bg-white">
+                            <option value="미발행">미발행</option>
+                            <option value="발행완료">발행완료</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-2 mt-6">
+                <!-- 추가된 삭제 버튼 -->
+                <button id="btn-edit-delete" class="flex-[0.5] bg-red-50 text-red-600 font-bold py-3 rounded-xl hover:bg-red-100 transition-colors">삭제</button>
+                <button id="btn-edit-cancel" class="flex-1 bg-gray-200 text-gray-700 font-medium py-3 rounded-xl">취소</button>
+                <button id="btn-edit-save" class="flex-1 bg-brand text-white font-medium py-3 rounded-xl">저장</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'q-firewood-funding';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "demo-key",
+            projectId: "demo-project"
+        };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const collectionPath = 'q_firewood_orders';
+        
+        let allOrders = [];
+        let isAuthReady = false;
+
+        // Custom UI Alert System
+        function showAlert(title, message) {
+            const modal = document.getElementById('modal-alert');
+            const content = document.getElementById('modal-alert-content');
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerHTML = message;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        document.getElementById('btn-alert-close').addEventListener('click', () => {
+            const modal = document.getElementById('modal-alert');
+            const content = document.getElementById('modal-alert-content');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        });
+
+        async function initAuth() {
+            try {
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                isAuthReady = true;
+                listenToOrders();
+            } catch (error) {
+                console.error("Auth Error:", error);
+                showAlert("연결 오류", "서버 연결에 실패했습니다. 페이지를 새로고침 해주세요.");
+            }
+        }
+
+        function listenToOrders() {
+            if (!auth.currentUser) return;
+
+            const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', collectionPath);
+            
+            onSnapshot(ordersRef, (snapshot) => {
+                allOrders = [];
+                let totalNet = 0;
+                let totalBox = 0;
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    data.id = doc.id;
+                    allOrders.push(data);
+                    
+                    totalNet += (parseInt(data.netQty) || 0);
+                    totalBox += (parseInt(data.boxQty) || 0);
+                });
+
+                updatePublicUI(totalNet, totalBox);
+                if (!document.getElementById('admin-dashboard').classList.contains('hidden')) {
+                    renderAdminTable();
+                }
+            }, (error) => {
+                console.error("Data fetch error:", error);
+            });
+        }
+
+        function updatePublicUI(net, box) {
+            const totalQty = net + box;
+            const target = 1000;
+            const percentage = Math.min((totalQty / target) * 100, 100).toFixed(1);
+
+            document.getElementById('ui-total-qty').innerText = totalQty.toLocaleString();
+            document.getElementById('ui-progress-percent').innerText = `${percentage}%`;
+            document.getElementById('ui-progress-bar').style.width = `${percentage}%`;
+        }
+
+        // Countdown Timer (9월 18일 마감)
+        const targetDate = new Date('2026-09-18T23:59:59');
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('ui-dday').innerText = "펀딩 종료";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const hoursStr = String(hours).padStart(2, '0');
+            const minutesStr = String(minutes).padStart(2, '0');
+            const secondsStr = String(seconds).padStart(2, '0');
+
+            document.getElementById('ui-dday').innerText = `${days}일 ${hoursStr}:${minutesStr}:${secondsStr}`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 수량 간편 추가 함수
+        window.addQuantity = function(inputId, amount) {
+            const input = document.getElementById(inputId);
+            const currentVal = parseInt(input.value) || 0;
+            input.value = currentVal + amount;
+            calculateCurrentPrice();
+        };
+
+        window.setQuantity = function(inputId, amount) {
+            document.getElementById(inputId).value = amount;
+            calculateCurrentPrice();
+        };
+
+        const inputNet = document.getElementById('input-net');
+        const inputBox = document.getElementById('input-box');
+        
+        function calculateCurrentPrice() {
+            const net = parseInt(inputNet.value) || 0;
+            const box = parseInt(inputBox.value) || 0;
+            const total = net + box;
+            
+            document.getElementById('ui-total-selected').innerText = `총 ${total.toLocaleString()}개 선택`;
+            
+            // Expected prices on success
+            const price = (net * 5500) + (box * 6000);
+            document.getElementById('ui-total-price').innerText = price.toLocaleString();
+        }
+
+        inputNet.addEventListener('input', calculateCurrentPrice);
+        inputBox.addEventListener('input', calculateCurrentPrice);
+
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!isAuthReady || !auth.currentUser) {
+                showAlert("오류", "시스템 초기화 중입니다. 잠시 후 다시 시도해주세요.");
+                return;
+            }
+
+            const netQty = parseInt(inputNet.value) || 0;
+            const boxQty = parseInt(inputBox.value) || 0;
+            
+            if (netQty + boxQty < 100) {
+                showAlert("수량 부족", "망 장작과 박스 장작 합산 100개 이상부터 신청 가능합니다.");
+                return;
+            }
+
+            const failOption = document.querySelector('input[name="fail_option"]:checked').value;
+            const campName = document.getElementById('input-camp').value.trim();
+            const repName = document.getElementById('input-name').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const address = document.getElementById('input-address').value.trim();
+            const depositor = document.getElementById('input-depositor').value.trim();
+            const submitBtn = document.getElementById('btn-submit');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "처리중...";
+            submitBtn.classList.add('opacity-75');
+
+            try {
+                const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', collectionPath);
+                await addDoc(ordersRef, {
+                    netQty,
+                    boxQty,
+                    failOption,
+                    campName,
+                    repName,
+                    phone,
+                    address,
+                    depositor,
+                    paymentStatus: '대기',
+                    invoiceStatus: '미발행',
+                    createdAt: serverTimestamp(),
+                    userId: auth.currentUser.uid
+                });
+                
+                const totalPrice = (netQty * 5500) + (boxQty * 6000);
+                const successMsg = `
+                    <div class="text-center mt-2">
+                        <p class="font-bold text-gray-800 text-base mb-2">공동구매 신청이 완료 되었습니다.</p>
+                        <p class="text-red-500 font-bold text-sm mb-4">1시간 이내에 미입금시 자동취소 되어 집니다.</p>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 text-left text-sm space-y-2">
+                            <div>
+                                <span class="text-gray-500 text-xs block mb-0.5">은행</span>
+                                <p class="font-bold text-gray-800">국민은행</p>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 text-xs block mb-0.5">계좌번호</span>
+                                <p class="font-bold text-gray-800 tracking-wide">032901-04-313210</p>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 text-xs block mb-0.5">예금주</span>
+                                <p class="font-bold text-gray-800">(주)하비비커뮤니케이션</p>
+                            </div>
+                            <div class="pt-3 mt-3 border-t border-gray-200">
+                                <span class="text-gray-500 text-xs block mb-1">입금하실 금액</span>
+                                <p class="font-extrabold text-brand text-xl text-right">${totalPrice.toLocaleString()}원</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                showAlert("신청 완료", successMsg);
+                document.getElementById('order-form').reset();
+                calculateCurrentPrice();
+            } catch (error) {
+                console.error("Order submit error:", error);
+                showAlert("저장 실패", "접수 중 문제가 발생했습니다. 다시 시도해주세요.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "공동구매 신청하기";
+                submitBtn.classList.remove('opacity-75');
+            }
+        });
+
+        const adminLoginBtn = document.getElementById('btn-admin-login');
+        const modalPwd = document.getElementById('modal-password');
+        const modalPwdContent = document.getElementById('modal-password-content');
+        
+        adminLoginBtn.addEventListener('click', () => {
+            document.getElementById('input-password').value = '';
+            modalPwd.classList.remove('hidden');
+            setTimeout(() => {
+                modalPwd.classList.remove('opacity-0');
+                modalPwdContent.classList.remove('scale-95');
+            }, 10);
+        });
+
+        document.getElementById('btn-pwd-cancel').addEventListener('click', () => {
+            modalPwd.classList.add('opacity-0');
+            modalPwdContent.classList.add('scale-95');
+            setTimeout(() => modalPwd.classList.add('hidden'), 200);
+        });
+
+        document.getElementById('btn-pwd-confirm').addEventListener('click', () => {
+            const pwd = document.getElementById('input-password').value;
+            if (pwd === 'Net0521') {
+                modalPwd.classList.add('opacity-0');
+                modalPwdContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modalPwd.classList.add('hidden');
+                    openAdminDashboard();
+                }, 200);
+            } else {
+                showAlert("인증 실패", "비밀번호가 일치하지 않습니다.");
+            }
+        });
+
+        function openAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('flex');
+            renderAdminTable();
+        }
+
+        document.getElementById('btn-admin-close').addEventListener('click', () => {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('flex');
+        });
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = '';
+            
+            let totalNet = 0;
+            let totalBox = 0;
+
+            allOrders.forEach(order => {
+                totalNet += (parseInt(order.netQty) || 0);
+                totalBox += (parseInt(order.boxQty) || 0);
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gray-50 border-b border-gray-100 last:border-0";
+                
+                const statusColor = order.paymentStatus === '입금완료' ? 'text-green-600 font-bold' : 'text-gray-500';
+                const invoiceColor = order.invoiceStatus === '발행완료' ? 'text-blue-600 font-bold' : 'text-gray-500';
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3">${order.campName}</td>
+                    <td class="px-4 py-3">${order.repName}</td>
+                    <td class="px-4 py-3">${order.phone}</td>
+                    <td class="px-4 py-3 text-right font-medium text-brand">${order.netQty}</td>
+                    <td class="px-4 py-3 text-right font-medium text-brand">${order.boxQty}</td>
+                    <td class="px-4 py-3 text-xs text-gray-500">${order.failOption}</td>
+                    <td class="px-4 py-3 ${statusColor}">${order.paymentStatus || '대기'}</td>
+                    <td class="px-4 py-3 ${invoiceColor}">${order.invoiceStatus || '미발행'}</td>
+                    <td class="px-4 py-3 text-center">
+                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-xs transition-colors" onclick="openEditModal('${order.id}')">수정</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('admin-stat-orders').innerText = `${allOrders.length}건`;
+            document.getElementById('admin-stat-qty').innerText = `${(totalNet + totalBox).toLocaleString()}개`;
+            document.getElementById('admin-stat-net').innerText = `${totalNet.toLocaleString()}개`;
+            document.getElementById('admin-stat-box').innerText = `${totalBox.toLocaleString()}개`;
+        }
+
+        window.openEditModal = (id) => {
+            const order = allOrders.find(o => o.id === id);
+            if(!order) return;
+
+            document.getElementById('edit-id').value = id;
+            document.getElementById('edit-camp').value = order.campName;
+            document.getElementById('edit-name').value = order.repName;
+            document.getElementById('edit-phone').value = order.phone;
+            document.getElementById('edit-address').value = order.address;
+            document.getElementById('edit-net').value = order.netQty;
+            document.getElementById('edit-box').value = order.boxQty;
+            document.getElementById('edit-fail-option').value = order.failOption || '배송비 추가'; // 실패옵션 바인딩
+            document.getElementById('edit-payment').value = order.paymentStatus || '대기';
+            document.getElementById('edit-invoice').value = order.invoiceStatus || '미발행';
+
+            const modal = document.getElementById('modal-edit');
+            const content = document.getElementById('modal-edit-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        };
+
+        document.getElementById('btn-edit-cancel').addEventListener('click', () => {
+            const modal = document.getElementById('modal-edit');
+            const content = document.getElementById('modal-edit-content');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        });
+
+        document.getElementById('btn-edit-save').addEventListener('click', async () => {
+            const id = document.getElementById('edit-id').value;
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionPath, id);
+            
+            try {
+                await updateDoc(docRef, {
+                    campName: document.getElementById('edit-camp').value,
+                    repName: document.getElementById('edit-name').value,
+                    phone: document.getElementById('edit-phone').value,
+                    address: document.getElementById('edit-address').value,
+                    netQty: parseInt(document.getElementById('edit-net').value) || 0,
+                    boxQty: parseInt(document.getElementById('edit-box').value) || 0,
+                    failOption: document.getElementById('edit-fail-option').value, // 실패옵션 업데이트
+                    paymentStatus: document.getElementById('edit-payment').value,
+                    invoiceStatus: document.getElementById('edit-invoice').value
+                });
+                
+                document.getElementById('btn-edit-cancel').click();
+            } catch (error) {
+                console.error("Update error:", error);
+                showAlert("오류", "수정사항 저장에 실패했습니다.");
+            }
+        });
+
+        document.getElementById('btn-edit-delete').addEventListener('click', async () => {
+            const id = document.getElementById('edit-id').value;
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', collectionPath, id);
+            
+            try {
+                // Delete the document directly from Firestore
+                await deleteDoc(docRef);
+                document.getElementById('btn-edit-cancel').click();
+                showAlert("삭제 완료", "주문 내역이 정상적으로 삭제되었습니다.");
+            } catch (error) {
+                console.error("Delete error:", error);
+                showAlert("오류", "삭제 중 문제가 발생했습니다.");
+            }
+        });
+
+        document.getElementById('btn-export-excel').addEventListener('click', () => {
+            if (allOrders.length === 0) {
+                showAlert("다운로드 불가", "다운로드할 데이터가 없습니다.");
+                return;
+            }
+
+            const exportData = allOrders.map((o, index) => ({
+                'No': index + 1,
+                '캠핑장명': o.campName,
+                '대표자명': o.repName,
+                '연락처': o.phone,
+                '배송지주소': o.address,
+                '입금자명': o.depositor,
+                '망수량': o.netQty,
+                '박스수량': o.boxQty,
+                '실패시옵션': o.failOption,
+                '총주문액(달성기준)': (o.netQty * 5500) + (o.boxQty * 6000),
+                '입금상태': o.paymentStatus || '대기',
+                '계산서상태': o.invoiceStatus || '미발행'
+            }));
+
+            const worksheet = XLSX.utils.json_to_sheet(exportData);
+            
+            // Adjust column widths
+            const wscols = [
+                {wch:5}, {wch:15}, {wch:10}, {wch:15}, {wch:30}, {wch:15}, 
+                {wch:8}, {wch:8}, {wch:25}, {wch:15}, {wch:10}, {wch:10}
+            ];
+            worksheet['!cols'] = wscols;
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "주문목록");
+            
+            const dateStr = new Date().toISOString().slice(0,10);
+            XLSX.writeFile(workbook, `Q장작_공동구매_주문내역_${dateStr}.xlsx`);
+        });
+
+        // Initialize Everything
+        initAuth();
+
+    </script>
+</body>
+</html>
